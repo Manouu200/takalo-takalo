@@ -1,0 +1,47 @@
+Binome 1:ETU004253
+-Bases
+    -creer la base livraison
+        -table chauffeur
+            -insert id_chauffeur
+            -nom
+            -salaire
+        -table vehicule
+            -insert id_vehicule
+            -immatriculation
+            -type du car
+        -table colis
+            -insert id_colis
+            -description
+            -poids
+            -cout du colis 
+        -table livraison
+            -insert id_livraison
+            -id du colis
+            -id du vehicule
+            -id du chauffeur
+            -date du livraison
+            -adresse de depart
+            -adresse du destination
+            -statut(en attente,livre,annule)
+            -cout de revient
+        -table zonelivraison
+            -insert id_zonelivraison
+            -nom
+            -ville
+-Fonction(models)
+    -getall()
+        -connexion a la base
+        -executer la requete sql
+        -requete qui recupere toutes les livraison
+    -insert()
+        -inserer une nouvelle livraison
+    -find()
+    -update()
+    -getcollis()
+    -getChauffeurs()
+    -calculateCost()
+
+binome 2:ETU003935
+-Design
+
+-Integration(controller)
