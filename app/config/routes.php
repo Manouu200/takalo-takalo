@@ -1,62 +1,26 @@
 <?php
+
 use app\controllers\LivraisonController;
 use app\models\LivraisonModel;
+use app\controllers\IndexController;
+use app\middlewares\SecurityHeadersMiddleware;
+use flight\Engine;
+use flight\net\Router;
 
-// Création UNIQUE du model et controller
-$model = new LivraisonModel(Flight::db());
-$controller = new LivraisonController($model);
+/**
+ * @var Router $router
+ * @var Engine $app
+ */
 
-// ===============================
-// Liste des livraisons
-// ===============================
-$router->get('/', function() use ($controller) {
-    $livraisons = $controller->index();
-    Flight::render('livraison/index.php', compact('livraisons'));
-});
+// Création UNIQUE des controllers
 
-// ===============================
-// Formulaire ajout
-// ===============================
-$router->get('/livraison/create', function() use ($controller) {
-    $data = $controller->create();
-    Flight::render('livraison/create.php', $data);
-});
+$indexController = new IndexController($app);
 
-// ===============================
-// Traitement ajout
-// ===============================
-$router->post('/livraison/store', function() use ($controller) {
-    $controller->store($_POST); // ✅ on passe les données
-    Flight::redirect('/');
-});
+// Toutes les routes protégées par SecurityHeadersMiddleware
+$router->group('', function (Router $router) use ($app, $indexController,) {
 
-
-// ===============================
-// Formulaire modification
-// ===============================
-$router->get('/livraison/edit/@id', function($id) use ($controller) {
-    $data = $controller->edit($id);
-    if (!$data) Flight::halt(404, 'Livraison introuvable');
-    Flight::render('livraison/edit.php', $data);
-});
-
-// ===============================
-// Traitement modification
-// ===============================
-$router->post('/livraison/update/@id', function($id) use ($controller) {
-    $controller->update($id, $_POST);
-    Flight::redirect('/');
-});
-
-// ===============================
-// Bénéfices par période
-// ===============================
-$router->get('/benefices/@type', function ($type) use ($controller) {
-
-    $benefices = $controller->benefices($type);
-
-    Flight::render('livraison/benefices.php', [
-        'benefices' => $benefices,
-        'type' => $type
-    ]);
-});
+    // Page d'accueil (index)
+    $router->get('/', function () use ($app, $indexController) {
+        $indexController->index();
+    });
+}, [SecurityHeadersMiddleware::class]);
